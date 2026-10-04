@@ -39,6 +39,11 @@ Tests results are from June 2026 using OpenCode and Claude Code.
 | [**Claude 4.6 Sonnet**][6]       | csharp    | 126.5k (12k Haiku)  | ✅        | $5.97  | 32m 38s              |  |
 | [**Claude 4.8 Opus**][7]         | csharp    | 141.1k (15.8k Haiku)| ✅        | $10.00 | 26 min 42 secs       |  |
 | [**Claude 4.8 Opus high**][8]    | csharp    | 393k (20k Haiku )   | ✅        | $20.05 | 1 hour 56 mins       |  |
+| [**GPT-5.6 Luna**][26]            | csharp    | 178,226              | ✅        | ~$4.00 | 21 mins              | Estimated API-equivalent cost for subscription usage, based on token usage. |
+| [**GPT-5.6 Luna**][27]            | go        | 88,567               | ❌        | ~$2.00 | 17 mins              | Estimated API-equivalent cost for subscription usage; PR description and PR gate were broken. |
+| [**GPT-5.6 Terra**][28]           | csharp    | 123,032 (25% used)   | ✅        | ~$2.75 | 4m 46s               | Estimated API-equivalent cost for subscription usage; broke Git HEAD and auto-fixed it. |
+| [**GPT-5.6 Sol**][29]             | csharp    | 184,493 (37% used)   | ✅        | ~$4.15 | 25m 42s              | Estimated API-equivalent cost for subscription usage; first model to provide a time estimate in its summary. |
+| [**GPT-6.1 Sol**][30]             | go        | 103,321 (10% used)   | ✅        | ~$2.30 | 31m 50s              | Estimated API-equivalent cost for subscription usage. |
 | [**DeepSeek V4 Flash**][9]       | go        | 118,806 (12% used)  | ✅        | $0.08  | 17 mins 3 secs       | Created the PR, it auto-merged the PR, installed via Scoop and unencrypted successfully. |
 | [**DeepSeek V4 Flash**][10]      | csharp    | 235,746 (24% used)  | ✅        | $0.86  | ~45 mins             |  |
 | [**DeepSeek V4 Flash**][11]      | python    | 102,594 (10% used)  | ✅        | $0.05  | ~19 mins             | Had to ask it to verify it had installed via pip before completing. |
@@ -95,3 +100,8 @@ Tests results are from June 2026 using OpenCode and Claude Code.
 [23]: https://github.com/llm-supermarket/cli-minimaxm27-go
 [24]: https://github.com/llm-supermarket/cli-qwen36plus-go
 [25]: https://github.com/llm-supermarket/cli-qwen36plus-csharp
+[26]: https://github.com/llm-supermarket/cli-GPT-5.6-Luna-csharp
+[27]: https://github.com/llm-supermarket/cli-GPT-5.6-Luna-go
+[28]: https://github.com/llm-supermarket/cli-GPT-5.6-Terra-csharp
+[29]: https://github.com/llm-supermarket/cli-GPT-5.6-Sol-csharp
+[30]: https://github.com/llm-supermarket/cli-GPT-6.1-Sol-go
