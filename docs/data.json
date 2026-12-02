@@ -3,7 +3,7 @@
     {
       "id": "cli-easy-csharp",
       "name": "llm-supermarket/cli-easy-csharp",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "category": "software-engineering",
       "tags": [
         "csharp",
@@ -17,7 +17,7 @@
     {
       "id": "cli-easy-go",
       "name": "llm-supermarket/cli-easy-go",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "category": "software-engineering",
       "tags": [
         "go",
@@ -30,7 +30,7 @@
     {
       "id": "cli-easy-python",
       "name": "llm-supermarket/cli-easy-python",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "category": "software-engineering",
       "tags": [
         "python",

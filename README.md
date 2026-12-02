@@ -15,10 +15,10 @@ This repository is structured as a [Harbor](https://docs.harborframework.com/) d
 
 | Task | Difficulty | Description |
 |------|------------|-------------|
-| [`cli-easy-go`](./tasks/cli-easy-go) | medium | Implement an `rclone`-compatible encryption/decryption CLI in Go (with format hints in starter README). |
+| [`cli-easy-go`](./tasks/cli-easy-go) | easy | Implement an `rclone`-compatible encryption/decryption CLI in Go (with format hints in starter README). |
 | [`cli-hard-go`](./tasks/cli-hard-go) | hard | Implement an `rclone`-compatible encryption/decryption CLI in Go (minimal starter README; model must discover details like rclone's default salt). |
-| [`cli-easy-csharp`](./tasks/cli-easy-csharp) | medium | Implement an `rclone`-compatible encryption/decryption CLI in C# / .NET 10. |
-| [`cli-easy-python`](./tasks/cli-easy-python) | medium | Implement an `rclone`-compatible encryption/decryption CLI in Python 3 with `pyproject.toml`. |
+| [`cli-easy-csharp`](./tasks/cli-easy-csharp) | easy | Implement an `rclone`-compatible encryption/decryption CLI in C# / .NET 10. |
+| [`cli-easy-python`](./tasks/cli-easy-python) | easy | Implement an `rclone`-compatible encryption/decryption CLI in Python 3 with `pyproject.toml`. |
 | [`markdown-bulletpoints-to-table`](./tasks/markdown-bulletpoints-to-table) | easy | Convert bullet-point benchmark results in `README.md` into a formatted Markdown table. |
 | [`markdown-links-gh-repos`](./tasks/markdown-links-gh-repos) | easy | Add hyperlinks to the corresponding `llm-supermarket` GitHub repositories in a Markdown table. |
 | [`markdown-table-formatting-inline-links`](./tasks/markdown-table-formatting-inline-links) | easy | Format a Markdown table with equal column widths (except `Notes`) and convert inline links to reference-style links. |

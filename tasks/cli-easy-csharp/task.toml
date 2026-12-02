@@ -5,7 +5,7 @@ name = "llm-supermarket/cli-easy-csharp"
 authors = [{ name = "llm-supermarket" }]
 
 [metadata]
-difficulty = "medium"
+difficulty = "easy"
 category = "software-engineering"
 tags = ["csharp", "dotnet", "cli", "cryptography", "rclone"]
 
