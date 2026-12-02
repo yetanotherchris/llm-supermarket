@@ -1,12 +1,19 @@
-FROM python:3.12-slim
+FROM golang:1.26-bookworm AS go-sdk
+FROM mcr.microsoft.com/dotnet/sdk:11.0
 
 WORKDIR /app
+
+COPY --from=go-sdk /usr/local/go /usr/local/go
+ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     gcc \
-    && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir pytest
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-pytest \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY README.md /app/README.md
 COPY kr9tu4e1da4u3nifdd99g9tf5o /app/kr9tu4e1da4u3nifdd99g9tf5o

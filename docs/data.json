@@ -1,38 +1,14 @@
 {
   "tasks": [
     {
-      "id": "cli-easy-csharp",
-      "name": "llm-supermarket/cli-easy-csharp",
-      "difficulty": "easy",
-      "category": "software-engineering",
-      "tags": [
-        "csharp",
-        "dotnet",
-        "cli",
-        "cryptography",
-        "rclone"
-      ],
-      "network_mode": "public"
-    },
-    {
-      "id": "cli-easy-go",
-      "name": "llm-supermarket/cli-easy-go",
+      "id": "cli-easy",
+      "name": "llm-supermarket/cli-easy",
       "difficulty": "easy",
       "category": "software-engineering",
       "tags": [
         "go",
-        "cli",
-        "cryptography",
-        "rclone"
-      ],
-      "network_mode": "public"
-    },
-    {
-      "id": "cli-easy-python",
-      "name": "llm-supermarket/cli-easy-python",
-      "difficulty": "easy",
-      "category": "software-engineering",
-      "tags": [
+        "csharp",
+        "dotnet",
         "python",
         "cli",
         "cryptography",
@@ -41,12 +17,15 @@
       "network_mode": "public"
     },
     {
-      "id": "cli-hard-go",
-      "name": "llm-supermarket/cli-hard-go",
+      "id": "cli-hard",
+      "name": "llm-supermarket/cli-hard",
       "difficulty": "hard",
       "category": "software-engineering",
       "tags": [
         "go",
+        "csharp",
+        "dotnet",
+        "python",
         "cli",
         "cryptography",
         "rclone"
@@ -95,7 +74,7 @@
   "trials": [
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.5 Haiku high",
       "language": "go",
       "tokens": "71.9k",
@@ -107,7 +86,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet",
       "language": "go",
       "tokens": "146.4k",
@@ -119,7 +98,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus",
       "language": "go",
       "tokens": "107.1k",
@@ -131,7 +110,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.5 Haiku high",
       "language": "csharp",
       "tokens": "82.3k (95%)",
@@ -143,7 +122,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet high",
       "language": "csharp",
       "tokens": "189k (33k Haiku)",
@@ -155,7 +134,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet",
       "language": "csharp",
       "tokens": "126.5k (12k Haiku)",
@@ -167,7 +146,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus",
       "language": "csharp",
       "tokens": "141.1k (15.8k Haiku)",
@@ -179,7 +158,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus high",
       "language": "csharp",
       "tokens": "393k (20k Haiku)",
@@ -191,7 +170,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Luna",
       "language": "csharp",
       "tokens": "178,226",
@@ -203,7 +182,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-5.6 Luna",
       "language": "go",
       "tokens": "88,567",
@@ -215,7 +194,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Terra",
       "language": "csharp",
       "tokens": "123,032 (25% used)",
@@ -227,7 +206,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Sol",
       "language": "csharp",
       "tokens": "184,493 (37% used)",
@@ -239,7 +218,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-6.1 Sol",
       "language": "go",
       "tokens": "103,321 (10% used)",
@@ -251,7 +230,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "go",
       "tokens": "118,806 (12% used)",
@@ -263,7 +242,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "csharp",
       "tokens": "235,746 (24% used)",
@@ -275,7 +254,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "python",
       "tokens": "102,594 (10% used)",
@@ -287,7 +266,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Gemini 3.5 Flash",
       "language": "go",
       "tokens": "324,349 (31% used)",
@@ -299,7 +278,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GLM-5.2",
       "language": "go",
       "tokens": "178,847 (18% used)",
@@ -311,7 +290,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-5.1 Codex Mini",
       "language": "go",
       "tokens": "76,671 (19% used)",
@@ -323,7 +302,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.1 Codex Mini",
       "language": "csharp",
       "tokens": "154,561 (39% used)",
@@ -335,7 +314,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.3 Codex",
       "language": "csharp",
       "tokens": "153,000 (39%)",
@@ -347,7 +326,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "go",
       "tokens": "74,238 (29% used)",
@@ -359,7 +338,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "csharp",
       "tokens": "196,769 (77% used)",
@@ -371,7 +350,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "python",
       "tokens": "142,577 (56% used)",
@@ -383,7 +362,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "go",
       "tokens": "132,799 (51% usage)",
@@ -395,7 +374,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "csharp",
       "tokens": "27,871 (11% usage)",
@@ -407,7 +386,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "python",
       "tokens": "73,671 (28% usage)",
@@ -419,7 +398,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "MiniMax M2.7",
       "language": "go",
       "tokens": "118,479 (58% usage)",
@@ -431,7 +410,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Qwen 3.6 plus",
       "language": "go",
       "tokens": "123,123 (50% usage)",
@@ -443,7 +422,7 @@
     },
     {
       "source": "June 2026 (Pre-Harbor)",
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Qwen 3.6 plus",
       "language": "csharp",
       "tokens": "225,871 (23% usage)",

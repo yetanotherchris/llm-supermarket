@@ -1,19 +1,19 @@
 schema_version = "1.4"
 
 [task]
-name = "llm-supermarket/cli-hard-go"
+name = "llm-supermarket/cli-easy"
 authors = [{ name = "llm-supermarket" }]
 
 [metadata]
-difficulty = "hard"
+difficulty = "easy"
 category = "software-engineering"
-tags = ["go", "cli", "cryptography", "rclone"]
+tags = ["go", "csharp", "dotnet", "python", "cli", "cryptography", "rclone"]
 
 [verifier]
-timeout_sec = 180.0
+timeout_sec = 300.0
 
 [agent]
-timeout_sec = 1800.0
+timeout_sec = 2400.0
 
 [environment]
 build_timeout_sec = 600.0

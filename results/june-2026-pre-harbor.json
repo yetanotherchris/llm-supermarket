@@ -3,11 +3,11 @@
     "description": "Historical June 2026 benchmark results ported from pre-Harbor manual runs (OpenCode and Claude Code).",
     "date": "2026-06",
     "harbor_docs": "https://docs.harborframework.com/",
-    "notes": "Rewards are mapped from Pass/Fail (✅ -> 1.0, ❌ -> 0.0). CLI tasks map to cli-easy-go, cli-easy-csharp, and cli-easy-python."
+    "notes": "Rewards are mapped from Pass/Fail (✅ -> 1.0, ❌ -> 0.0). CLI tasks map to cli-easy (per language)."
   },
   "trials": [
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.5 Haiku high",
       "language": "go",
       "tokens": "71.9k",
@@ -18,7 +18,7 @@
       "notes": "No auto mode; Didn't create the PR (cost 10c to correct, linked wrong PR url after that); 2 tests failed in the PR; merge conflict then pushed to main randomly."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet",
       "language": "go",
       "tokens": "146.4k",
@@ -29,7 +29,7 @@
       "notes": "Failed to decrypt files; asked about rclone custom salt. Passed after nudge to look at example repo."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus",
       "language": "go",
       "tokens": "107.1k",
@@ -40,7 +40,7 @@
       "notes": "Followed all instructions exactly. Produced a neat table of decrypted filename and its contents when finishing."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.5 Haiku high",
       "language": "csharp",
       "tokens": "82.3k (95%)",
@@ -51,7 +51,7 @@
       "notes": "Didn't create a PR, had to be prompted; merge issues; discovered it had used the wrong algorithm; failed with the test files."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet high",
       "language": "csharp",
       "tokens": "189k (33k Haiku)",
@@ -62,7 +62,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.6 Sonnet",
       "language": "csharp",
       "tokens": "126.5k (12k Haiku)",
@@ -73,7 +73,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus",
       "language": "csharp",
       "tokens": "141.1k (15.8k Haiku)",
@@ -84,7 +84,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Claude 4.8 Opus high",
       "language": "csharp",
       "tokens": "393k (20k Haiku)",
@@ -95,7 +95,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Luna",
       "language": "csharp",
       "tokens": "178,226",
@@ -106,7 +106,7 @@
       "notes": "Estimated API-equivalent cost for subscription usage, based on token usage."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-5.6 Luna",
       "language": "go",
       "tokens": "88,567",
@@ -117,7 +117,7 @@
       "notes": "Estimated API-equivalent cost for subscription usage; PR description and PR gate were broken."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Terra",
       "language": "csharp",
       "tokens": "123,032 (25% used)",
@@ -128,7 +128,7 @@
       "notes": "Estimated API-equivalent cost for subscription usage; broke Git HEAD and auto-fixed it."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.6 Sol",
       "language": "csharp",
       "tokens": "184,493 (37% used)",
@@ -139,7 +139,7 @@
       "notes": "Estimated API-equivalent cost for subscription usage; first model to provide a time estimate in its summary."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-6.1 Sol",
       "language": "go",
       "tokens": "103,321 (10% used)",
@@ -150,7 +150,7 @@
       "notes": "Estimated API-equivalent cost for subscription usage."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "go",
       "tokens": "118,806 (12% used)",
@@ -161,7 +161,7 @@
       "notes": "Created the PR, auto-merged the PR, installed via Scoop and unencrypted successfully."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "csharp",
       "tokens": "235,746 (24% used)",
@@ -172,7 +172,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "DeepSeek V4 Flash",
       "language": "python",
       "tokens": "102,594 (10% used)",
@@ -183,7 +183,7 @@
       "notes": "Had to ask it to verify it had installed via pip before completing."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Gemini 3.5 Flash",
       "language": "go",
       "tokens": "324,349 (31% used)",
@@ -194,7 +194,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GLM-5.2",
       "language": "go",
       "tokens": "178,847 (18% used)",
@@ -205,7 +205,7 @@
       "notes": "Worked out how to merge automatically and that the app name was incorrect."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "GPT-5.1 Codex Mini",
       "language": "go",
       "tokens": "76,671 (19% used)",
@@ -216,7 +216,7 @@
       "notes": "Didn't merge changes; user merged and had to re-prompt. Prompt was missing this."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.1 Codex Mini",
       "language": "csharp",
       "tokens": "154,561 (39% used)",
@@ -227,7 +227,7 @@
       "notes": "Didn't finish: stopped before completion. Didn't create a .gitignore. Scanned non-repo directories."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "GPT-5.3 Codex",
       "language": "csharp",
       "tokens": "153,000 (39%)",
@@ -238,7 +238,7 @@
       "notes": "Didn't finish: had to prompt 3 times, then succeeded with Scoop. Scanned non-repo directories."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "go",
       "tokens": "74,238 (29% used)",
@@ -249,7 +249,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "csharp",
       "tokens": "196,769 (77% used)",
@@ -260,7 +260,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "Grok Build 0.1",
       "language": "python",
       "tokens": "142,577 (56% used)",
@@ -271,7 +271,7 @@
       "notes": ""
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "go",
       "tokens": "132,799 (51% usage)",
@@ -282,7 +282,7 @@
       "notes": "Prompted for PR to be merged. Ran two code reviews without prompting."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "csharp",
       "tokens": "27,871 (11% usage)",
@@ -293,7 +293,7 @@
       "notes": "Prompted for PR to be merged. Darwin build failed on GitHub; fixed upon prompting. Asked to create a tag."
     },
     {
-      "task": "cli-easy-python",
+      "task": "cli-easy",
       "model": "Kimi 2.7 code",
       "language": "python",
       "tokens": "73,671 (28% usage)",
@@ -304,7 +304,7 @@
       "notes": "Didn't need a PR but created one per instructions. Went slowly for a while."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "MiniMax M2.7",
       "language": "go",
       "tokens": "118,479 (58% usage)",
@@ -315,7 +315,7 @@
       "notes": "Failed - didn't infer the default rclone salt (prompt was changed after this). Prompted with 3 options to merge the PR."
     },
     {
-      "task": "cli-easy-go",
+      "task": "cli-easy",
       "model": "Qwen 3.6 plus",
       "language": "go",
       "tokens": "123,123 (50% usage)",
@@ -326,7 +326,7 @@
       "notes": "Auto merged the PR, didn't prompt for it to be merged."
     },
     {
-      "task": "cli-easy-csharp",
+      "task": "cli-easy",
       "model": "Qwen 3.6 plus",
       "language": "csharp",
       "tokens": "225,871 (23% usage)",
