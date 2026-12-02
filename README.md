@@ -9,23 +9,47 @@ This is a set of basic coding tests used to compare LLM coding models and find o
 
 If models and the tooling gradually improve the price should drop, number of tokens used should drop, and completeness should improve.
 
-## Coding tests
+## Coding tests (Harbor dataset)
 
-There's currently 4 tests:
+This repository is structured as a [Harbor](https://docs.harborframework.com/) dataset under [`tasks/`](./tasks). Each task is self-contained with its own `task.toml`, `instruction.md`, `environment/Dockerfile`, `solution/solve.sh` (oracle), and `tests/test.sh` verifier.
 
-1. Create a CLI tool that encrypts/decrypts files using the rclone crypt format (which hardcodes its salt). Create a PR, test decrypting two files.
-2. Markdown - turn bullets points into a Markdown table.
-3. Markdown - create links in a Markdown table, using repositories in a GitHub organisation.
-4. Markdown - convert links in a Markdown table into inline format.
+| Task | Difficulty | Description |
+|------|------------|-------------|
+| [`cli-easy-go`](./tasks/cli-easy-go) | medium | Implement an `rclone`-compatible encryption/decryption CLI in Go (with format hints in starter README). |
+| [`cli-hard-go`](./tasks/cli-hard-go) | hard | Implement an `rclone`-compatible encryption/decryption CLI in Go (minimal starter README; model must discover details like rclone's default salt). |
+| [`cli-easy-csharp`](./tasks/cli-easy-csharp) | medium | Implement an `rclone`-compatible encryption/decryption CLI in C# / .NET 10. |
+| [`cli-easy-python`](./tasks/cli-easy-python) | medium | Implement an `rclone`-compatible encryption/decryption CLI in Python 3 with `pyproject.toml`. |
+| [`markdown-bulletpoints-to-table`](./tasks/markdown-bulletpoints-to-table) | easy | Convert bullet-point benchmark results in `README.md` into a formatted Markdown table. |
+| [`markdown-links-gh-repos`](./tasks/markdown-links-gh-repos) | easy | Add hyperlinks to the corresponding `llm-supermarket` GitHub repositories in a Markdown table. |
+| [`markdown-table-formatting-inline-links`](./tasks/markdown-table-formatting-inline-links) | easy | Format a Markdown table with equal column widths (except `Notes`) and convert inline links to reference-style links. |
 
-The idea is not to have SWE style tests, or "create a Rust compiler", but a few boring everyday coding tests to compare costs/tokens. The CLI test 
-was designed so that there's a relatively hard to find answer for how to decrypt the example files, which the model has to discover itself (e.g 
-the rclone default salt value).
+The idea is not to have SWE-style tests or "create a Rust compiler", but a few boring everyday coding tests to compare costs, tokens, and completion. The CLI tasks were designed so that there is a relatively hard-to-find detail for decrypting the example files (such as rclone's default salt value) that the model must discover itself.
 
-### Results
+### Running with Harbor
 
-All models used medium effort unless stated.  "% used" shows the context it used, typically a percentage of 256k.
-Tests results are from June 2026 using OpenCode and Claude Code. 
+Requires [Docker](https://docs.docker.com/) and the [Harbor Framework](https://docs.harborframework.com/) (`uv tool install harbor`). See the official Harbor documentation at <https://docs.harborframework.com/> for full details on task formats, agents, and job inspection.
+
+```bash
+# Sanity-check the entire dataset with the no-op agent (all tasks should score 0.0)
+harbor run --path ./tasks --agent nop
+
+# Verify all environments, oracle solutions, and verifiers (all tasks should score 1.0)
+harbor run --path ./tasks --agent oracle
+
+# Run a single task
+harbor run --path ./tasks/cli-easy-go --agent oracle
+
+# Run against an LLM coding agent
+harbor run --path ./tasks --agent claude-code --model anthropic/claude-sonnet-4-6
+
+# Inspect job results and trajectories
+harbor view ./jobs
+```
+
+### Results (Historical — Pre-Harbor June 2026)
+
+All models used medium effort unless stated. "% used" shows the context it used, typically a percentage of 256k.
+These baseline results are from June 2026 using OpenCode and Claude Code, prior to the Harbor migration, and are also exported in structured JSON format mapped to Harbor task IDs in [`results/june-2026-pre-harbor.json`](./results/june-2026-pre-harbor.json).
 
 #### CLI test
 
