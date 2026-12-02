@@ -42,8 +42,18 @@ harbor run --path ./tasks/cli-easy-go --agent oracle
 # Run against an LLM coding agent
 harbor run --path ./tasks --agent claude-code --model anthropic/claude-sonnet-4-6
 
-# Inspect job results and trajectories
+# Inspect job results and trajectories locally
 harbor view ./jobs
+```
+
+### Results Site (GitHub Pages)
+
+A static results dashboard lives in [`docs/`](./docs) and is deployed automatically via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) on pushes to `main` (enable **Settings → Pages → Source: GitHub Actions** once merged).
+
+To include new Harbor runs on the site, copy `jobs/<run>/result.json` into `results/harbor/<run-name>.json` and regenerate [`docs/data.json`](./docs/data.json):
+
+```bash
+python scripts/build_site_data.py
 ```
 
 ### Results (Historical — Pre-Harbor June 2026)

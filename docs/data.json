@@ -1,0 +1,541 @@
+{
+  "tasks": [
+    {
+      "id": "cli-easy-csharp",
+      "name": "llm-supermarket/cli-easy-csharp",
+      "difficulty": "medium",
+      "category": "software-engineering",
+      "tags": [
+        "csharp",
+        "dotnet",
+        "cli",
+        "cryptography",
+        "rclone"
+      ],
+      "network_mode": "public"
+    },
+    {
+      "id": "cli-easy-go",
+      "name": "llm-supermarket/cli-easy-go",
+      "difficulty": "medium",
+      "category": "software-engineering",
+      "tags": [
+        "go",
+        "cli",
+        "cryptography",
+        "rclone"
+      ],
+      "network_mode": "public"
+    },
+    {
+      "id": "cli-easy-python",
+      "name": "llm-supermarket/cli-easy-python",
+      "difficulty": "medium",
+      "category": "software-engineering",
+      "tags": [
+        "python",
+        "cli",
+        "cryptography",
+        "rclone"
+      ],
+      "network_mode": "public"
+    },
+    {
+      "id": "cli-hard-go",
+      "name": "llm-supermarket/cli-hard-go",
+      "difficulty": "hard",
+      "category": "software-engineering",
+      "tags": [
+        "go",
+        "cli",
+        "cryptography",
+        "rclone"
+      ],
+      "network_mode": "public"
+    },
+    {
+      "id": "markdown-bulletpoints-to-table",
+      "name": "llm-supermarket/markdown-bulletpoints-to-table",
+      "difficulty": "easy",
+      "category": "markdown-editing",
+      "tags": [
+        "markdown",
+        "formatting",
+        "table"
+      ],
+      "network_mode": "no-network"
+    },
+    {
+      "id": "markdown-links-gh-repos",
+      "name": "llm-supermarket/markdown-links-gh-repos",
+      "difficulty": "easy",
+      "category": "markdown-editing",
+      "tags": [
+        "markdown",
+        "github",
+        "links",
+        "table"
+      ],
+      "network_mode": "public"
+    },
+    {
+      "id": "markdown-table-formatting-inline-links",
+      "name": "llm-supermarket/markdown-table-formatting-inline-links",
+      "difficulty": "easy",
+      "category": "markdown-editing",
+      "tags": [
+        "markdown",
+        "formatting",
+        "links",
+        "table"
+      ],
+      "network_mode": "no-network"
+    }
+  ],
+  "trials": [
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Claude 4.5 Haiku high",
+      "language": "go",
+      "tokens": "71.9k",
+      "reward": 0.0,
+      "cost": "$6.19",
+      "time_taken": "~18 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude45-haiku-go",
+      "notes": "No auto mode; Didn't create the PR (cost 10c to correct, linked wrong PR url after that); 2 tests failed in the PR; merge conflict then pushed to main randomly."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Claude 4.6 Sonnet",
+      "language": "go",
+      "tokens": "146.4k",
+      "reward": 1.0,
+      "cost": "$3.49",
+      "time_taken": "34 mins 16 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude46-sonnet-go",
+      "notes": "Failed to decrypt files; asked about rclone custom salt. Passed after nudge to look at example repo."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Claude 4.8 Opus",
+      "language": "go",
+      "tokens": "107.1k",
+      "reward": 1.0,
+      "cost": "$6.20",
+      "time_taken": "17 mins 43 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude48-opus-go",
+      "notes": "Followed all instructions exactly. Produced a neat table of decrypted filename and its contents when finishing."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Claude 4.5 Haiku high",
+      "language": "csharp",
+      "tokens": "82.3k (95%)",
+      "reward": 0.0,
+      "cost": "$6.19",
+      "time_taken": "27 mins 40 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude45-haiku-high-csharp",
+      "notes": "Didn't create a PR, had to be prompted; merge issues; discovered it had used the wrong algorithm; failed with the test files."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Claude 4.6 Sonnet high",
+      "language": "csharp",
+      "tokens": "189k (33k Haiku)",
+      "reward": 1.0,
+      "cost": "$6.63",
+      "time_taken": "38m 40s",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude45-sonnet-high-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Claude 4.6 Sonnet",
+      "language": "csharp",
+      "tokens": "126.5k (12k Haiku)",
+      "reward": 1.0,
+      "cost": "$5.97",
+      "time_taken": "32m 38s",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude46-sonnet-medium-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Claude 4.8 Opus",
+      "language": "csharp",
+      "tokens": "141.1k (15.8k Haiku)",
+      "reward": 1.0,
+      "cost": "$10.00",
+      "time_taken": "26 min 42 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude48-opusmedium-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Claude 4.8 Opus high",
+      "language": "csharp",
+      "tokens": "393k (20k Haiku)",
+      "reward": 1.0,
+      "cost": "$20.05",
+      "time_taken": "1 hour 56 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-claude45-opushigh-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "GPT-5.6 Luna",
+      "language": "csharp",
+      "tokens": "178,226",
+      "reward": 1.0,
+      "cost": "~$4.00",
+      "time_taken": "21 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Luna-csharp",
+      "notes": "Estimated API-equivalent cost for subscription usage, based on token usage."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "GPT-5.6 Luna",
+      "language": "go",
+      "tokens": "88,567",
+      "reward": 0.0,
+      "cost": "~$2.00",
+      "time_taken": "17 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Luna-go",
+      "notes": "Estimated API-equivalent cost for subscription usage; PR description and PR gate were broken."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "GPT-5.6 Terra",
+      "language": "csharp",
+      "tokens": "123,032 (25% used)",
+      "reward": 1.0,
+      "cost": "~$2.75",
+      "time_taken": "4m 46s",
+      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Terra-csharp",
+      "notes": "Estimated API-equivalent cost for subscription usage; broke Git HEAD and auto-fixed it."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "GPT-5.6 Sol",
+      "language": "csharp",
+      "tokens": "184,493 (37% used)",
+      "reward": 1.0,
+      "cost": "~$4.15",
+      "time_taken": "25m 42s",
+      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Sol-csharp",
+      "notes": "Estimated API-equivalent cost for subscription usage; first model to provide a time estimate in its summary."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "GPT-6.1 Sol",
+      "language": "go",
+      "tokens": "103,321 (10% used)",
+      "reward": 1.0,
+      "cost": "~$2.30",
+      "time_taken": "31m 50s",
+      "repo_url": "https://github.com/llm-supermarket/cli-GPT-6.1-Sol-go",
+      "notes": "Estimated API-equivalent cost for subscription usage."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "DeepSeek V4 Flash",
+      "language": "go",
+      "tokens": "118,806 (12% used)",
+      "reward": 1.0,
+      "cost": "$0.08",
+      "time_taken": "17 mins 3 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-go",
+      "notes": "Created the PR, auto-merged the PR, installed via Scoop and unencrypted successfully."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "DeepSeek V4 Flash",
+      "language": "csharp",
+      "tokens": "235,746 (24% used)",
+      "reward": 1.0,
+      "cost": "$0.86",
+      "time_taken": "~45 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-python",
+      "model": "DeepSeek V4 Flash",
+      "language": "python",
+      "tokens": "102,594 (10% used)",
+      "reward": 1.0,
+      "cost": "$0.05",
+      "time_taken": "~19 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-python",
+      "notes": "Had to ask it to verify it had installed via pip before completing."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Gemini 3.5 Flash",
+      "language": "go",
+      "tokens": "324,349 (31% used)",
+      "reward": 1.0,
+      "cost": "$6.82",
+      "time_taken": "40 mins 25 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-gemini-go",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "GLM-5.2",
+      "language": "go",
+      "tokens": "178,847 (18% used)",
+      "reward": 1.0,
+      "cost": "$4.71",
+      "time_taken": "~40 mins 31 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-glm-go",
+      "notes": "Worked out how to merge automatically and that the app name was incorrect."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "GPT-5.1 Codex Mini",
+      "language": "go",
+      "tokens": "76,671 (19% used)",
+      "reward": 1.0,
+      "cost": "$0.52",
+      "time_taken": "Not provided",
+      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-go",
+      "notes": "Didn't merge changes; user merged and had to re-prompt. Prompt was missing this."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "GPT-5.1 Codex Mini",
+      "language": "csharp",
+      "tokens": "154,561 (39% used)",
+      "reward": 0.0,
+      "cost": "$4.10",
+      "time_taken": "~1 hour",
+      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-csharp",
+      "notes": "Didn't finish: stopped before completion. Didn't create a .gitignore. Scanned non-repo directories."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "GPT-5.3 Codex",
+      "language": "csharp",
+      "tokens": "153,000 (39%)",
+      "reward": 0.0,
+      "cost": "$3.57",
+      "time_taken": "~50 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-csharp",
+      "notes": "Didn't finish: had to prompt 3 times, then succeeded with Scoop. Scanned non-repo directories."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Grok Build 0.1",
+      "language": "go",
+      "tokens": "74,238 (29% used)",
+      "reward": 1.0,
+      "cost": "$1.16",
+      "time_taken": "~15 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-grok-go",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Grok Build 0.1",
+      "language": "csharp",
+      "tokens": "196,769 (77% used)",
+      "reward": 1.0,
+      "cost": "$5.14",
+      "time_taken": "47 mins 40 secs",
+      "repo_url": "https://github.com/llm-supermarket/cli-grok-csharp",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-python",
+      "model": "Grok Build 0.1",
+      "language": "python",
+      "tokens": "142,577 (56% used)",
+      "reward": 1.0,
+      "cost": "$1.94",
+      "time_taken": "~20 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-grok-python",
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Kimi 2.7 code",
+      "language": "go",
+      "tokens": "132,799 (51% usage)",
+      "reward": 1.0,
+      "cost": "$2.18",
+      "time_taken": "~42 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-kimi-go",
+      "notes": "Prompted for PR to be merged. Ran two code reviews without prompting."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Kimi 2.7 code",
+      "language": "csharp",
+      "tokens": "27,871 (11% usage)",
+      "reward": 1.0,
+      "cost": "$3.90",
+      "time_taken": "~1 hour",
+      "repo_url": "https://github.com/llm-supermarket/cli-kimi-csharp",
+      "notes": "Prompted for PR to be merged. Darwin build failed on GitHub; fixed upon prompting. Asked to create a tag."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-python",
+      "model": "Kimi 2.7 code",
+      "language": "python",
+      "tokens": "73,671 (28% usage)",
+      "reward": 1.0,
+      "cost": "$0.91",
+      "time_taken": "~40 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-kimi-python",
+      "notes": "Didn't need a PR but created one per instructions. Went slowly for a while."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "MiniMax M2.7",
+      "language": "go",
+      "tokens": "118,479 (58% usage)",
+      "reward": 0.0,
+      "cost": "$0.99",
+      "time_taken": "28 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-minimaxm27-go",
+      "notes": "Failed - didn't infer the default rclone salt (prompt was changed after this). Prompted with 3 options to merge the PR."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-go",
+      "model": "Qwen 3.6 plus",
+      "language": "go",
+      "tokens": "123,123 (50% usage)",
+      "reward": 1.0,
+      "cost": "$0.51",
+      "time_taken": "30 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-qwen36plus-go",
+      "notes": "Auto merged the PR, didn't prompt for it to be merged."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "cli-easy-csharp",
+      "model": "Qwen 3.6 plus",
+      "language": "csharp",
+      "tokens": "225,871 (23% usage)",
+      "reward": 1.0,
+      "cost": "$3.78",
+      "time_taken": "55 mins",
+      "repo_url": "https://github.com/llm-supermarket/cli-qwen36plus-csharp",
+      "notes": "Auto merged the PR, didn't prompt for it to be merged."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Deepseek v4 Flash",
+      "language": "markdown",
+      "tokens": "32,217",
+      "reward": 1.0,
+      "cost": "$0.18",
+      "time_taken": "39 seconds",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "GLM-52",
+      "language": "markdown",
+      "tokens": "20,764",
+      "reward": 1.0,
+      "cost": "$0.09",
+      "time_taken": "2 mins",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Kimi",
+      "language": "markdown",
+      "tokens": "127,085 48%",
+      "reward": 1.0,
+      "cost": "$1.13",
+      "time_taken": "18 mins",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Claude Sonnet 4.6",
+      "language": "markdown",
+      "tokens": "27,838 3%",
+      "reward": 1.0,
+      "cost": "$0.23",
+      "time_taken": "2 mins 50 seconds",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "GPT 5.4 mini",
+      "language": "markdown",
+      "tokens": "132,167 33%",
+      "reward": 0.0,
+      "cost": "$0.31",
+      "time_taken": "15 mins 30 seconds",
+      "repo_url": null,
+      "notes": "Asked for permissions for the temp folder, then the root repository folder; didn't know how to use 'gh' command line."
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Gemini 3.5 Flash",
+      "language": "markdown",
+      "tokens": "46,002 4%",
+      "reward": 1.0,
+      "cost": "$0.70",
+      "time_taken": "2 mins 38 seconds",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "June 2026 (Pre-Harbor)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Nemotron 3 Ultra",
+      "language": "markdown",
+      "tokens": "27,219 3%",
+      "reward": 0.0,
+      "cost": "Free",
+      "time_taken": "2 mins 43 seconds",
+      "repo_url": null,
+      "notes": "Messed the links up"
+    }
+  ]
+}

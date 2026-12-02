@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>llm-supermarket — Harbor Benchmark Results</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --pass-bg: rgba(46, 160, 67, 0.16);
+      --pass-fg: #3fb950;
+      --fail-bg: rgba(248, 81, 73, 0.16);
+      --fail-fg: #f85149;
+      --badge-bg: #21262d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; gap: 1rem; font-size: 0.9rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .card-value { font-size: 1.65rem; font-weight: 700; margin-top: 0.25rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    input { min-width: 220px; flex: 1; max-width: 340px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 2.25rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .notes { color: var(--muted); font-size: 0.84rem; max-width: 420px; }
+
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .pill-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .pill-tag { background: var(--badge-bg); color: var(--muted); border: 1px solid var(--border); margin-right: 0.25rem; }
+
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.85rem; }
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.9rem;
+    }
+    .task-card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .task-meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 0.5rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>llm-supermarket</h1>
+        <p class="subtitle">Everyday coding benchmarks packaged for the <a href="https://docs.harborframework.com/" target="_blank" rel="noopener">Harbor Framework</a>.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/yetanotherchris/llm-supermarket" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://docs.harborframework.com/" target="_blank" rel="noopener">Harbor Docs</a>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="controls">
+      <input type="search" id="search" placeholder="Search model or notes..." />
+      <select id="taskFilter"><option value="">All tasks</option></select>
+      <select id="langFilter"><option value="">All languages</option></select>
+      <select id="statusFilter">
+        <option value="">All outcomes</option>
+        <option value="pass">Pass (1.0)</option>
+        <option value="fail">Fail (0.0)</option>
+      </select>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="model">Model</th>
+            <th data-sort="task">Task</th>
+            <th data-sort="language">Language</th>
+            <th data-sort="reward">Reward</th>
+            <th data-sort="cost">Cost</th>
+            <th data-sort="tokens">Tokens</th>
+            <th data-sort="time_taken">Time</th>
+            <th data-sort="source">Source</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+
+    <h2>Harbor Tasks</h2>
+    <section class="tasks-grid" id="tasksGrid"></section>
+
+    <footer>
+      <span>Powered by <a href="https://docs.harborframework.com/" target="_blank" rel="noopener">Harbor Framework</a> &amp; GitHub Pages.</span>
+      <span>Data generated from <code>tasks/</code> and <code>results/</code>.</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = { data: { tasks: [], trials: [] }, sortKey: "cost", sortAsc: true };
+
+    function parseCost(val) {
+      if (!val) return Number.POSITIVE_INFINITY;
+      if (String(val).toLowerCase() === "free") return 0;
+      const m = String(val).match(/[\d.]+/);
+      return m ? parseFloat(m[0]) : Number.POSITIVE_INFINITY;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats(trials) {
+      const total = trials.length;
+      const passed = trials.filter(t => t.reward >= 1).length;
+      const pct = total ? ((passed / total) * 100).toFixed(1) : "0.0";
+      const passCosts = trials.filter(t => t.reward >= 1).map(t => parseCost(t.cost)).filter(Number.isFinite);
+      const minCost = passCosts.length ? `$${Math.min(...passCosts).toFixed(2)}` : "—";
+
+      document.getElementById("stats").innerHTML = `
+        <div class="card"><div class="card-label">Harbor Tasks</div><div class="card-value">${state.data.tasks.length}</div></div>
+        <div class="card"><div class="card-label">Shown Trials</div><div class="card-value">${total}</div></div>
+        <div class="card"><div class="card-label">Pass Rate</div><div class="card-value">${pct}%</div></div>
+        <div class="card"><div class="card-label">Lowest Passing Cost</div><div class="card-value">${minCost}</div></div>
+      `;
+    }
+
+    function getFilteredTrials() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const task = document.getElementById("taskFilter").value;
+      const lang = document.getElementById("langFilter").value;
+      const status = document.getElementById("statusFilter").value;
+
+      const filtered = state.data.trials.filter(t => {
+        if (task && t.task !== task) return false;
+        if (lang && t.language !== lang) return false;
+        if (status === "pass" && t.reward < 1) return false;
+        if (status === "fail" && t.reward >= 1) return false;
+        if (q && !(`${t.model} ${t.notes} ${t.task}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const key = state.sortKey;
+      const dir = state.sortAsc ? 1 : -1;
+      filtered.sort((a, b) => {
+        if (key === "cost") return (parseCost(a.cost) - parseCost(b.cost)) * dir;
+        if (key === "reward") return (a.reward - b.reward) * dir;
+        return String(a[key] ?? "").localeCompare(String(b[key] ?? "")) * dir;
+      });
+      return filtered;
+    }
+
+    function renderTable() {
+      const trials = getFilteredTrials();
+      renderStats(trials);
+      const body = document.getElementById("resultsBody");
+      body.innerHTML = trials.map(t => {
+        const modelHtml = t.repo_url
+          ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
+          : `<strong>${escapeHtml(t.model)}</strong>`;
+        const pill = t.reward >= 1
+          ? `<span class="pill pill-pass">PASS (${t.reward.toFixed(1)})</span>`
+          : `<span class="pill pill-fail">FAIL (${t.reward.toFixed(1)})</span>`;
+        return `
+          <tr>
+            <td>${modelHtml}</td>
+            <td><code>${escapeHtml(t.task)}</code></td>
+            <td>${escapeHtml(t.language)}</td>
+            <td>${pill}</td>
+            <td>${escapeHtml(t.cost || "—")}</td>
+            <td>${escapeHtml(t.tokens || "—")}</td>
+            <td>${escapeHtml(t.time_taken || "—")}</td>
+            <td>${escapeHtml(t.source || "")}</td>
+            <td class="notes">${escapeHtml(t.notes || "")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderTasks() {
+      const grid = document.getElementById("tasksGrid");
+      grid.innerHTML = state.data.tasks.map(t => `
+        <div class="card task-card">
+          <h3><a href="https://github.com/yetanotherchris/llm-supermarket/tree/main/tasks/${encodeURIComponent(t.id)}" target="_blank" rel="noopener">${escapeHtml(t.id)}</a></h3>
+          <div class="task-meta">Difficulty: <strong>${escapeHtml(t.difficulty)}</strong> &middot; Network: <code>${escapeHtml(t.network_mode)}</code></div>
+          <div>${(t.tags || []).map(tag => `<span class="pill pill-tag">${escapeHtml(tag)}</span>`).join("")}</div>
+        </div>
+      `).join("");
+    }
+
+    function populateFilters() {
+      const tasks = [...new Set(state.data.trials.map(t => t.task))].sort();
+      const langs = [...new Set(state.data.trials.map(t => t.language))].sort();
+      const tf = document.getElementById("taskFilter");
+      const lf = document.getElementById("langFilter");
+      tasks.forEach(t => { tf.innerHTML += `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`; });
+      langs.forEach(l => { lf.innerHTML += `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`; });
+    }
+
+    fetch("./data.json")
+      .then(r => r.json())
+      .then(data => {
+        state.data = data;
+        populateFilters();
+        renderTasks();
+        renderTable();
+      });
+
+    ["search", "taskFilter", "langFilter", "statusFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderTable);
+      document.getElementById(id).addEventListener("change", renderTable);
+    });
+
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) state.sortAsc = !state.sortAsc;
+        else { state.sortKey = key; state.sortAsc = true; }
+        renderTable();
+      });
+    });
+  </script>
+</body>
+</html>
