@@ -189,7 +189,7 @@
   </div>
 
   <script>
-    const state = { data: { tasks: [], trials: [] }, sortKey: "cost", sortAsc: true };
+    const state = { data: { tasks: [], trials: [] }, sortKey: "model", sortAsc: true };
 
     function parseCost(val) {
       if (!val) return Number.POSITIVE_INFINITY;
@@ -246,7 +246,18 @@
       return filtered;
     }
 
+    function updateSortIndicators() {
+      document.querySelectorAll("th[data-sort]").forEach(th => {
+        const base = th.dataset.label || th.textContent.replace(/ [▲▼]$/, "");
+        th.dataset.label = base;
+        th.textContent = th.dataset.sort === state.sortKey
+          ? `${base} ${state.sortAsc ? "▲" : "▼"}`
+          : base;
+      });
+    }
+
     function renderTable() {
+      updateSortIndicators();
       const trials = getFilteredTrials();
       renderStats(trials);
       const body = document.getElementById("resultsBody");
