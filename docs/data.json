@@ -42,7 +42,7 @@
         "formatting",
         "table"
       ],
-      "network_mode": "no-network"
+      "network_mode": "public"
     },
     {
       "id": "markdown-links-gh-repos",
@@ -55,7 +55,7 @@
         "links",
         "table"
       ],
-      "network_mode": "no-network"
+      "network_mode": "public"
     },
     {
       "id": "markdown-table-formatting-inline-links",
@@ -68,7 +68,7 @@
         "links",
         "table"
       ],
-      "network_mode": "no-network"
+      "network_mode": "public"
     }
   ],
   "trials": [
