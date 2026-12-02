@@ -1,0 +1,22 @@
+schema_version = "1.4"
+
+[task]
+name = "llm-supermarket/markdown-bulletpoints-to-table"
+authors = [{ name = "llm-supermarket" }]
+
+[metadata]
+difficulty = "easy"
+category = "markdown-editing"
+tags = ["markdown", "formatting", "table"]
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 2048
+network_mode = "no-network"

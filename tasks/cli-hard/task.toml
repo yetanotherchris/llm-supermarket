@@ -1,0 +1,22 @@
+schema_version = "1.4"
+
+[task]
+name = "llm-supermarket/cli-hard"
+authors = [{ name = "llm-supermarket" }]
+
+[metadata]
+difficulty = "hard"
+category = "software-engineering"
+tags = ["go", "csharp", "dotnet", "python", "cli", "cryptography", "rclone"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 2400.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+network_mode = "public"
