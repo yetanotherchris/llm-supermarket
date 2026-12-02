@@ -23,24 +23,51 @@ This repository is structured as a [Harbor](https://docs.harborframework.com/) d
 
 The idea is not to have SWE-style tests or "create a Rust compiler", but a few boring everyday coding tests to compare costs, tokens, and completion. The CLI tasks were designed so that there is a relatively hard-to-find detail for decrypting the example files (such as rclone's default salt value) that the model must discover itself.
 
-### Running with Harbor
+### Quick Start (Running with Harbor)
 
-Requires [Docker](https://docs.docker.com/) and the [Harbor Framework](https://docs.harborframework.com/) (`uv tool install harbor`). See the official Harbor documentation at <https://docs.harborframework.com/> for full details on task formats, agents, and job inspection.
+Requires [Docker](https://docs.docker.com/) and the [Harbor Framework](https://docs.harborframework.com/). See <https://docs.harborframework.com/> for full documentation on task formats, agents, and job inspection.
+
+#### 1. Install Harbor
 
 ```bash
-# Sanity-check the entire dataset with the no-op agent (all tasks should score 0.0)
+uv tool install harbor
+# or
+pip install harbor
+```
+
+#### 2. Sanity-check the tasks (no API key required)
+
+```bash
+# Run all tasks with the no-op agent (all tasks should score 0.0)
 harbor run --path ./tasks --agent nop
 
-# Verify all environments, oracle solutions, and verifiers (all tasks should score 1.0)
+# Run all tasks with the oracle reference solutions (all tasks should score 1.0)
 harbor run --path ./tasks --agent oracle
 
 # Run a single task
 harbor run --path ./tasks/cli-easy --agent oracle
+```
 
-# Run against an LLM coding agent
+#### 3. Run against an LLM & choose the model / endpoint
+
+Harbor uses **LiteLLM** under the hood to parse `--model` in `<provider>/<model-id>` format (for example, `anthropic/claude-sonnet-4-6`, `openai/gpt-5.3-codex`, `openrouter/deepseek/deepseek-chat`, or `gemini/gemini-3.5-flash`). Based on the provider prefix, Harbor automatically reads the matching API key from your environment (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, etc.) and forwards it into the container.
+
+```bash
+# Example: Claude Code via Anthropic
+export ANTHROPIC_API_KEY="sk-ant-..."   # PowerShell: $env:ANTHROPIC_API_KEY = "sk-ant-..."
 harbor run --path ./tasks --agent claude-code --model anthropic/claude-sonnet-4-6
 
-# Inspect job results and trajectories locally
+# Example: OpenCode via OpenAI on a single task
+export OPENAI_API_KEY="sk-..."          # PowerShell: $env:OPENAI_API_KEY = "sk-..."
+harbor run --path ./tasks/cli-easy --agent opencode --model openai/gpt-5.3-codex
+
+# Example: Custom OpenAI/Anthropic-compatible endpoint or local proxy
+harbor run --path ./tasks/cli-easy --agent opencode --model openai/my-model --base-url http://localhost:4000/v1
+```
+
+#### 4. Inspect results locally
+
+```bash
 harbor view ./jobs
 ```
 
