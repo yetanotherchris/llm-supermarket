@@ -81,7 +81,7 @@
       "reward": 0.0,
       "cost": "$6.19",
       "time_taken": "~18 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude45-haiku-go",
+      "repo_url": null,
       "notes": "No auto mode; Didn't create the PR (cost 10c to correct, linked wrong PR url after that); 2 tests failed in the PR; merge conflict then pushed to main randomly."
     },
     {
@@ -93,7 +93,7 @@
       "reward": 1.0,
       "cost": "$3.49",
       "time_taken": "34 mins 16 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude46-sonnet-go",
+      "repo_url": null,
       "notes": "Failed to decrypt files; asked about rclone custom salt. Passed after nudge to look at example repo."
     },
     {
@@ -105,7 +105,7 @@
       "reward": 1.0,
       "cost": "$6.20",
       "time_taken": "17 mins 43 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude48-opus-go",
+      "repo_url": null,
       "notes": "Followed all instructions exactly. Produced a neat table of decrypted filename and its contents when finishing."
     },
     {
@@ -117,7 +117,7 @@
       "reward": 0.0,
       "cost": "$6.19",
       "time_taken": "27 mins 40 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude45-haiku-high-csharp",
+      "repo_url": null,
       "notes": "Didn't create a PR, had to be prompted; merge issues; discovered it had used the wrong algorithm; failed with the test files."
     },
     {
@@ -129,7 +129,7 @@
       "reward": 1.0,
       "cost": "$6.63",
       "time_taken": "38m 40s",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude45-sonnet-high-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -141,7 +141,7 @@
       "reward": 1.0,
       "cost": "$5.97",
       "time_taken": "32m 38s",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude46-sonnet-medium-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -153,7 +153,7 @@
       "reward": 1.0,
       "cost": "$10.00",
       "time_taken": "26 min 42 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude48-opusmedium-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -165,7 +165,7 @@
       "reward": 1.0,
       "cost": "$20.05",
       "time_taken": "1 hour 56 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-claude45-opushigh-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -177,7 +177,7 @@
       "reward": 1.0,
       "cost": "~$4.00",
       "time_taken": "21 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Luna-csharp",
+      "repo_url": null,
       "notes": "Estimated API-equivalent cost for subscription usage, based on token usage."
     },
     {
@@ -189,7 +189,7 @@
       "reward": 0.0,
       "cost": "~$2.00",
       "time_taken": "17 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Luna-go",
+      "repo_url": null,
       "notes": "Estimated API-equivalent cost for subscription usage; PR description and PR gate were broken."
     },
     {
@@ -201,7 +201,7 @@
       "reward": 1.0,
       "cost": "~$2.75",
       "time_taken": "4m 46s",
-      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Terra-csharp",
+      "repo_url": null,
       "notes": "Estimated API-equivalent cost for subscription usage; broke Git HEAD and auto-fixed it."
     },
     {
@@ -213,7 +213,7 @@
       "reward": 1.0,
       "cost": "~$4.15",
       "time_taken": "25m 42s",
-      "repo_url": "https://github.com/llm-supermarket/cli-GPT-5.6-Sol-csharp",
+      "repo_url": null,
       "notes": "Estimated API-equivalent cost for subscription usage; first model to provide a time estimate in its summary."
     },
     {
@@ -225,7 +225,7 @@
       "reward": 1.0,
       "cost": "~$2.30",
       "time_taken": "31m 50s",
-      "repo_url": "https://github.com/llm-supermarket/cli-GPT-6.1-Sol-go",
+      "repo_url": null,
       "notes": "Estimated API-equivalent cost for subscription usage."
     },
     {
@@ -237,7 +237,7 @@
       "reward": 1.0,
       "cost": "$0.08",
       "time_taken": "17 mins 3 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-go",
+      "repo_url": null,
       "notes": "Created the PR, auto-merged the PR, installed via Scoop and unencrypted successfully."
     },
     {
@@ -249,7 +249,7 @@
       "reward": 1.0,
       "cost": "$0.86",
       "time_taken": "~45 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -261,7 +261,7 @@
       "reward": 1.0,
       "cost": "$0.05",
       "time_taken": "~19 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-deepseekv4-flash-python",
+      "repo_url": null,
       "notes": "Had to ask it to verify it had installed via pip before completing."
     },
     {
@@ -273,7 +273,7 @@
       "reward": 1.0,
       "cost": "$6.82",
       "time_taken": "40 mins 25 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-gemini-go",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -285,7 +285,7 @@
       "reward": 1.0,
       "cost": "$4.71",
       "time_taken": "~40 mins 31 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-glm-go",
+      "repo_url": null,
       "notes": "Worked out how to merge automatically and that the app name was incorrect."
     },
     {
@@ -297,7 +297,7 @@
       "reward": 1.0,
       "cost": "$0.52",
       "time_taken": "Not provided",
-      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-go",
+      "repo_url": null,
       "notes": "Didn't merge changes; user merged and had to re-prompt. Prompt was missing this."
     },
     {
@@ -309,7 +309,7 @@
       "reward": 0.0,
       "cost": "$4.10",
       "time_taken": "~1 hour",
-      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-csharp",
+      "repo_url": null,
       "notes": "Didn't finish: stopped before completion. Didn't create a .gitignore. Scanned non-repo directories."
     },
     {
@@ -321,7 +321,7 @@
       "reward": 0.0,
       "cost": "$3.57",
       "time_taken": "~50 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-chatgpt-csharp",
+      "repo_url": null,
       "notes": "Didn't finish: had to prompt 3 times, then succeeded with Scoop. Scanned non-repo directories."
     },
     {
@@ -333,7 +333,7 @@
       "reward": 1.0,
       "cost": "$1.16",
       "time_taken": "~15 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-grok-go",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -345,7 +345,7 @@
       "reward": 1.0,
       "cost": "$5.14",
       "time_taken": "47 mins 40 secs",
-      "repo_url": "https://github.com/llm-supermarket/cli-grok-csharp",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -357,7 +357,7 @@
       "reward": 1.0,
       "cost": "$1.94",
       "time_taken": "~20 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-grok-python",
+      "repo_url": null,
       "notes": ""
     },
     {
@@ -369,7 +369,7 @@
       "reward": 1.0,
       "cost": "$2.18",
       "time_taken": "~42 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-kimi-go",
+      "repo_url": null,
       "notes": "Prompted for PR to be merged. Ran two code reviews without prompting."
     },
     {
@@ -381,7 +381,7 @@
       "reward": 1.0,
       "cost": "$3.90",
       "time_taken": "~1 hour",
-      "repo_url": "https://github.com/llm-supermarket/cli-kimi-csharp",
+      "repo_url": null,
       "notes": "Prompted for PR to be merged. Darwin build failed on GitHub; fixed upon prompting. Asked to create a tag."
     },
     {
@@ -393,7 +393,7 @@
       "reward": 1.0,
       "cost": "$0.91",
       "time_taken": "~40 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-kimi-python",
+      "repo_url": null,
       "notes": "Didn't need a PR but created one per instructions. Went slowly for a while."
     },
     {
@@ -405,7 +405,7 @@
       "reward": 0.0,
       "cost": "$0.99",
       "time_taken": "28 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-minimaxm27-go",
+      "repo_url": null,
       "notes": "Failed - didn't infer the default rclone salt (prompt was changed after this). Prompted with 3 options to merge the PR."
     },
     {
@@ -417,7 +417,7 @@
       "reward": 1.0,
       "cost": "$0.51",
       "time_taken": "30 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-qwen36plus-go",
+      "repo_url": null,
       "notes": "Auto merged the PR, didn't prompt for it to be merged."
     },
     {
@@ -429,7 +429,7 @@
       "reward": 1.0,
       "cost": "$3.78",
       "time_taken": "55 mins",
-      "repo_url": "https://github.com/llm-supermarket/cli-qwen36plus-csharp",
+      "repo_url": null,
       "notes": "Auto merged the PR, didn't prompt for it to be merged."
     },
     {
