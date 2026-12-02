@@ -1,0 +1,18 @@
+[
+  { "name": "rclone-encrypt-test-deepseek-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-deepseek-go" },
+  { "name": "rclone-encrypt-deepseek-csharp", "url": "https://github.com/llm-supermarket/rclone-encrypt-deepseek-csharp" },
+  { "name": "rclone-encrypt-test-deepseek-python", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-deepseek-python" },
+  { "name": "rclone-encrypt-test-gemini-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-gemini-go" },
+  { "name": "rclone-encrypt-test-glm-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-glm-go" },
+  { "name": "rclone-encrypt-test-chatgpt-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-chatgpt-go" },
+  { "name": "rclone-encrypt-test-chatgpt-csharp", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-chatgpt-csharp" },
+  { "name": "rclone-encrypt-test-grok-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-grok-go" },
+  { "name": "rclone-encrypt-test-grok-csharp", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-grok-csharp" },
+  { "name": "rclone-encrypt-test-grok-python", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-grok-python" },
+  { "name": "rclone-encrypt-test-kimi-go", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-kimi-go" },
+  { "name": "rclone-encrypt-test-kimi-csharp", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-kimi-csharp" },
+  { "name": "rclone-encrypt-test-kimi-python", "url": "https://github.com/llm-supermarket/rclone-encrypt-test-kimi-python" },
+  { "name": "cli-minimaxm27-go", "url": "https://github.com/llm-supermarket/cli-minimaxm27-go" },
+  { "name": "cli-qwen36plus-go", "url": "https://github.com/llm-supermarket/cli-qwen36plus-go" },
+  { "name": "cli-qwen36plus-csharp", "url": "https://github.com/llm-supermarket/cli-qwen36plus-csharp" }
+]

@@ -55,7 +55,7 @@
         "links",
         "table"
       ],
-      "network_mode": "public"
+      "network_mode": "no-network"
     },
     {
       "id": "markdown-table-formatting-inline-links",
