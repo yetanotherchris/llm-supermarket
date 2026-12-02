@@ -74,6 +74,42 @@
   "trials": [
     {
       "source": "Harbor (2026-12-02)",
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Gemini 4 Carbon (antigravity-cli)",
+      "language": "markdown",
+      "tokens": "288.8k in (234.5k cached) / 31.4k out",
+      "reward": 1.0,
+      "cost": "$0.89",
+      "time_taken": "9m 23s",
+      "repo_url": null,
+      "notes": ""
+    },
+    {
+      "source": "Harbor (2026-12-02)",
+      "task": "markdown-table-formatting-inline-links",
+      "model": "Gemini 4 Carbon (antigravity-cli)",
+      "language": "markdown",
+      "tokens": "533.0k in (470.3k cached) / 25.5k out",
+      "reward": 1.0,
+      "cost": "$0.86",
+      "time_taken": "8m 34s",
+      "repo_url": null,
+      "notes": "Followed the literal equal-width formatting rule across all 6 columns."
+    },
+    {
+      "source": "Harbor (2026-12-02)",
+      "task": "markdown-links-gh-repos",
+      "model": "Gemini 4 Carbon (antigravity-cli)",
+      "language": "markdown",
+      "tokens": "189.1k in (136.6k cached) / 44.3k out",
+      "reward": 0.0,
+      "cost": "$1.12",
+      "time_taken": "10m 00s",
+      "repo_url": null,
+      "notes": "AgentTimeoutError after 600s."
+    },
+    {
+      "source": "Harbor (2026-12-02)",
       "task": "cli-easy",
       "model": "Gemini 4 Neon (antigravity-cli)",
       "language": "go / csharp / python",

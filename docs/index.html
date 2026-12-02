@@ -112,6 +112,7 @@
     .pill-pass { background: var(--pass-bg); color: var(--pass-fg); }
     .pill-fail { background: var(--fail-bg); color: var(--fail-fg); }
     .pill-tag { background: var(--badge-bg); color: var(--muted); border: 1px solid var(--border); margin-right: 0.25rem; }
+    .sub-metric { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; white-space: nowrap; }
 
     h2 { font-size: 1.2rem; margin: 2rem 0 0.85rem; }
     .tasks-grid {
@@ -151,6 +152,11 @@
 
     <section class="controls">
       <input type="search" id="search" placeholder="Search model or notes..." />
+      <select id="sourceFilter">
+        <option value="">All sources</option>
+        <option value="harbor">Harbor runs</option>
+        <option value="pre-harbor">Pre-Harbor (June 2026)</option>
+      </select>
       <select id="taskFilter"><option value="">All tasks</option></select>
       <select id="langFilter"><option value="">All languages</option></select>
       <select id="statusFilter">
@@ -223,11 +229,15 @@
 
     function getFilteredTrials() {
       const q = document.getElementById("search").value.trim().toLowerCase();
+      const source = document.getElementById("sourceFilter").value;
       const task = document.getElementById("taskFilter").value;
       const lang = document.getElementById("langFilter").value;
       const status = document.getElementById("statusFilter").value;
 
       const filtered = state.data.trials.filter(t => {
+        const isHarbor = String(t.source || "").startsWith("Harbor");
+        if (source === "harbor" && !isHarbor) return false;
+        if (source === "pre-harbor" && isHarbor) return false;
         if (task && t.task !== task) return false;
         if (lang && t.language !== lang) return false;
         if (status === "pass" && t.reward < 1) return false;
@@ -268,13 +278,18 @@
         const pill = t.reward >= 1
           ? `<span class="pill pill-pass">PASS (${t.reward.toFixed(1)})</span>`
           : `<span class="pill pill-fail">FAIL (${t.reward.toFixed(1)})</span>`;
+        const langs = String(t.language || "").split("/").map(s => s.trim()).filter(Boolean);
+        const costNum = parseCost(t.cost);
+        const perLangHtml = langs.length > 1 && Number.isFinite(costNum)
+          ? `<span class="sub-metric">${langs.length} langs &middot; ~$${(costNum / langs.length).toFixed(2)}/lang</span>`
+          : "";
         return `
           <tr>
             <td>${modelHtml}</td>
             <td><code>${escapeHtml(t.task)}</code></td>
             <td>${escapeHtml(t.language)}</td>
             <td>${pill}</td>
-            <td>${escapeHtml(t.cost || "—")}</td>
+            <td>${escapeHtml(t.cost || "—")}${perLangHtml}</td>
             <td>${escapeHtml(t.tokens || "—")}</td>
             <td>${escapeHtml(t.time_taken || "—")}</td>
             <td>${escapeHtml(t.source || "")}</td>
@@ -313,7 +328,7 @@
         renderTable();
       });
 
-    ["search", "taskFilter", "langFilter", "statusFilter"].forEach(id => {
+    ["search", "sourceFilter", "taskFilter", "langFilter", "statusFilter"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderTable);
       document.getElementById(id).addEventListener("change", renderTable);
     });
