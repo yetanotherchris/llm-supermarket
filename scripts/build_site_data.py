@@ -61,12 +61,34 @@ def load_historical_trials() -> list[dict]:
 
 
 def load_harbor_trials() -> list[dict]:
-    """Load any committed Harbor result.json files from results/harbor/."""
+    """Load committed Harbor result files from results/harbor/."""
     trials = []
     if not HARBOR_RESULTS_DIR.exists():
         return trials
     for result_file in sorted(HARBOR_RESULTS_DIR.glob("*.json")):
         raw = json.loads(result_file.read_text(encoding="utf-8"))
+        # Support structured per-trial export format (metadata + trials list)
+        if isinstance(raw.get("trials"), list):
+            meta = raw.get("metadata", {})
+            date_str = meta.get("date", result_file.stem)
+            for t in raw["trials"]:
+                trials.append(
+                    {
+                        "source": f"Harbor ({date_str})",
+                        "task": t.get("task", ""),
+                        "model": t.get("model", meta.get("model", "")),
+                        "language": t.get("language", ""),
+                        "tokens": t.get("tokens", ""),
+                        "reward": float(t.get("reward", 0.0)),
+                        "cost": t.get("cost", ""),
+                        "time_taken": t.get("time_taken", ""),
+                        "repo_url": t.get("repo_url"),
+                        "notes": t.get("notes", ""),
+                    }
+                )
+            continue
+
+        # Also support raw Harbor jobs/<run>/result.json files
         stats = raw.get("stats", {})
         evals = stats.get("evals", {})
         cost_usd = stats.get("cost_usd")

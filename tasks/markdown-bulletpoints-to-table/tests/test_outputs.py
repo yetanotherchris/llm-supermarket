@@ -85,12 +85,17 @@ def test_all_models_and_costs_present():
         ("kimi", "csharp", "$3.90"),
         ("kimi", "python", "$0.91"),
     ]
+    lang_aliases = {
+        "go": ("go", "golang"),
+        "csharp": ("csharp", "c#"),
+        "python": ("python", "py"),
+    }
     for model_substr, lang, cost in expected_entries:
         # Note: Claude 4.6 mentions $3.63 ($5.75 after given a hint), GPT-5.1 csharp has $0.30 or $4.10
         found = False
         for row in data_rows:
             low = row.lower()
-            if model_substr in low and lang in low:
+            if model_substr in low and any(alias in low for alias in lang_aliases[lang]):
                 if cost in low or (model_substr == "4.6" and "$5.75" in low) or (model_substr == "5.1 codex mini" and lang == "csharp" and "$4.10" in low):
                     found = True
                     break
