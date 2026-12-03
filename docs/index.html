@@ -113,8 +113,24 @@
     .pill-fail { background: var(--fail-bg); color: var(--fail-fg); }
     .pill-tag { background: var(--badge-bg); color: var(--muted); border: 1px solid var(--border); margin-right: 0.25rem; }
     .sub-metric { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; white-space: nowrap; }
-    tr.sub-row td { border-top: 1px dashed rgba(48, 54, 61, 0.55); }
-    .sub-model { color: var(--muted); padding-left: 1rem; font-size: 0.85rem; }
+    th:first-child, td:first-child { white-space: nowrap; min-width: 260px; }
+    tr.group-row { cursor: pointer; background: rgba(255, 255, 255, 0.025); }
+    tr.group-row:hover td { background: rgba(88, 166, 255, 0.07); }
+    .toggle-icon { display: inline-block; width: 1.1rem; color: var(--muted); font-size: 0.75rem; }
+    .run-count { color: var(--muted); font-weight: 400; font-size: 0.82rem; margin-left: 0.35rem; }
+    tr.sub-row td { border-top: 1px dashed rgba(48, 54, 61, 0.55); background: rgba(0, 0, 0, 0.14); }
+    .sub-model { color: var(--muted); padding-left: 1.25rem; font-size: 0.85rem; }
+    .pill-mixed { background: rgba(210, 153, 34, 0.18); color: #e3b341; }
+    .control-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .control-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     h2 { font-size: 1.2rem; margin: 2rem 0 0.85rem; }
     .tasks-grid {
@@ -166,6 +182,7 @@
         <option value="pass">Pass (1.0)</option>
         <option value="fail">Fail (0.0)</option>
       </select>
+      <button type="button" id="toggleAllBtn" class="control-btn">Expand all</button>
     </section>
 
     <div class="table-wrap">
@@ -197,7 +214,7 @@
   </div>
 
   <script>
-    const state = { data: { tasks: [], trials: [] }, sortKey: "model", sortAsc: true };
+    const state = { data: { tasks: [], trials: [] }, sortKey: "model", sortAsc: true, expandedModels: new Set() };
 
     function parseCost(val) {
       if (!val) return Number.POSITIVE_INFINITY;
@@ -273,42 +290,112 @@
       });
     }
 
+    function renderTrialRow(t, isSubRow) {
+      const modelHtml = isSubRow
+        ? `<span class="sub-model">&#8627;</span>`
+        : (t.repo_url
+          ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
+          : `<strong>${escapeHtml(t.model)}</strong>`);
+      const pill = t.reward >= 1
+        ? `<span class="pill pill-pass">PASS (${t.reward.toFixed(1)})</span>`
+        : `<span class="pill pill-fail">FAIL (${t.reward.toFixed(1)})</span>`;
+      const langs = String(t.language || "").split("/").map(s => s.trim()).filter(Boolean);
+      const costNum = parseCost(t.cost);
+      const perLangHtml = langs.length > 1 && Number.isFinite(costNum)
+        ? `<span class="sub-metric">${langs.length} langs &middot; ~$${(costNum / langs.length).toFixed(2)}/lang</span>`
+        : "";
+      return `
+        <tr class="${isSubRow ? "sub-row" : ""}">
+          <td>${modelHtml}</td>
+          <td><code>${escapeHtml(t.task)}</code></td>
+          <td>${escapeHtml(t.language)}</td>
+          <td>${pill}</td>
+          <td>${escapeHtml(t.cost || "—")}${perLangHtml}</td>
+          <td>${escapeHtml(t.tokens || "—")}</td>
+          <td>${escapeHtml(t.time_taken || "—")}</td>
+          <td>${escapeHtml(t.source || "")}</td>
+          <td class="notes">${escapeHtml(t.notes || "")}</td>
+        </tr>
+      `;
+    }
+
     function renderTable() {
       updateSortIndicators();
       const trials = getFilteredTrials();
       renderStats(trials);
       const body = document.getElementById("resultsBody");
-      let prevModel = null;
-      body.innerHTML = trials.map(t => {
-        const isSubRow = state.sortKey === "model" && prevModel !== null && t.model.toLowerCase() === prevModel;
-        prevModel = t.model.toLowerCase();
-        const modelHtml = isSubRow
-          ? `<span class="sub-model">&#8627;</span>`
-          : (t.repo_url
-            ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
-            : `<strong>${escapeHtml(t.model)}</strong>`);
-        const pill = t.reward >= 1
-          ? `<span class="pill pill-pass">PASS (${t.reward.toFixed(1)})</span>`
-          : `<span class="pill pill-fail">FAIL (${t.reward.toFixed(1)})</span>`;
-        const langs = String(t.language || "").split("/").map(s => s.trim()).filter(Boolean);
-        const costNum = parseCost(t.cost);
-        const perLangHtml = langs.length > 1 && Number.isFinite(costNum)
-          ? `<span class="sub-metric">${langs.length} langs &middot; ~$${(costNum / langs.length).toFixed(2)}/lang</span>`
-          : "";
-        return `
-          <tr class="${isSubRow ? "sub-row" : ""}">
-            <td>${modelHtml}</td>
-            <td><code>${escapeHtml(t.task)}</code></td>
-            <td>${escapeHtml(t.language)}</td>
-            <td>${pill}</td>
-            <td>${escapeHtml(t.cost || "—")}${perLangHtml}</td>
-            <td>${escapeHtml(t.tokens || "—")}</td>
-            <td>${escapeHtml(t.time_taken || "—")}</td>
-            <td>${escapeHtml(t.source || "")}</td>
-            <td class="notes">${escapeHtml(t.notes || "")}</td>
+      const toggleBtn = document.getElementById("toggleAllBtn");
+
+      if (state.sortKey !== "model") {
+        toggleBtn.style.display = "none";
+        body.innerHTML = trials.map(t => renderTrialRow(t, false)).join("");
+        return;
+      }
+
+      // Group consecutive rows by model (case-insensitive)
+      const groups = [];
+      for (const t of trials) {
+        const key = t.model.toLowerCase();
+        if (!groups.length || groups[groups.length - 1].key !== key) {
+          groups.push({ key, name: t.model, items: [t] });
+        } else {
+          groups[groups.length - 1].items.push(t);
+        }
+      }
+
+      const multiGroups = groups.filter(g => g.items.length > 1);
+      toggleBtn.style.display = multiGroups.length ? "" : "none";
+      const allExpanded = multiGroups.length > 0 && multiGroups.every(g => state.expandedModels.has(g.key));
+      toggleBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
+
+      const rowsHtml = [];
+      for (const g of groups) {
+        if (g.items.length === 1) {
+          rowsHtml.push(renderTrialRow(g.items[0], false));
+          continue;
+        }
+        const expanded = state.expandedModels.has(g.key);
+        const passed = g.items.filter(t => t.reward >= 1).length;
+        const pillClass = passed === g.items.length ? "pill-pass" : (passed === 0 ? "pill-fail" : "pill-mixed");
+        const uniqueTasks = [...new Set(g.items.map(t => t.task))];
+        const uniqueLangs = [...new Set(g.items.map(t => t.language).filter(Boolean))];
+        const uniqueSources = [...new Set(g.items.map(t => t.source).filter(Boolean))];
+        const costs = g.items.map(t => parseCost(t.cost)).filter(Number.isFinite);
+        const costSummary = costs.length
+          ? (Math.min(...costs) === Math.max(...costs)
+            ? `$${Math.min(...costs).toFixed(2)}`
+            : `$${Math.min(...costs).toFixed(2)} – $${Math.max(...costs).toFixed(2)}`)
+          : "—";
+
+        rowsHtml.push(`
+          <tr class="group-row" data-group="${escapeHtml(g.key)}">
+            <td><span class="toggle-icon">${expanded ? "▼" : "▶"}</span><strong>${escapeHtml(g.name)}</strong><span class="run-count">(${g.items.length})</span></td>
+            <td><code>${uniqueTasks.length === 1 ? escapeHtml(uniqueTasks[0]) : `${uniqueTasks.length} tasks`}</code></td>
+            <td>${escapeHtml(uniqueLangs.join(", "))}</td>
+            <td><span class="pill ${pillClass}">${passed}/${g.items.length} PASS</span></td>
+            <td>${costSummary}</td>
+            <td>—</td>
+            <td>—</td>
+            <td>${escapeHtml(uniqueSources.join(", "))}</td>
+            <td class="notes">${expanded ? "Click to collapse" : "Click to expand runs"}</td>
           </tr>
-        `;
-      }).join("");
+        `);
+        if (expanded) {
+          for (const item of g.items) {
+            rowsHtml.push(renderTrialRow(item, true));
+          }
+        }
+      }
+      body.innerHTML = rowsHtml.join("");
+
+      body.querySelectorAll("tr.group-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const k = row.dataset.group;
+          if (state.expandedModels.has(k)) state.expandedModels.delete(k);
+          else state.expandedModels.add(k);
+          renderTable();
+        });
+      });
     }
 
     function renderTasks() {
@@ -343,6 +430,20 @@
     ["search", "sourceFilter", "taskFilter", "langFilter", "statusFilter"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderTable);
       document.getElementById(id).addEventListener("change", renderTable);
+    });
+
+    document.getElementById("toggleAllBtn").addEventListener("click", () => {
+      const trials = getFilteredTrials();
+      const counts = new Map();
+      for (const t of trials) {
+        const k = t.model.toLowerCase();
+        counts.set(k, (counts.get(k) || 0) + 1);
+      }
+      const multiKeys = [...counts.entries()].filter(([, c]) => c > 1).map(([k]) => k);
+      const allExpanded = multiKeys.every(k => state.expandedModels.has(k));
+      if (allExpanded) state.expandedModels.clear();
+      else multiKeys.forEach(k => state.expandedModels.add(k));
+      renderTable();
     });
 
     document.querySelectorAll("th[data-sort]").forEach(th => {
