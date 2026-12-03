@@ -113,6 +113,8 @@
     .pill-fail { background: var(--fail-bg); color: var(--fail-fg); }
     .pill-tag { background: var(--badge-bg); color: var(--muted); border: 1px solid var(--border); margin-right: 0.25rem; }
     .sub-metric { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; white-space: nowrap; }
+    tr.sub-row td { border-top: 1px dashed rgba(48, 54, 61, 0.55); }
+    .sub-model { color: var(--muted); padding-left: 1rem; font-size: 0.85rem; }
 
     h2 { font-size: 1.2rem; margin: 2rem 0 0.85rem; }
     .tasks-grid {
@@ -249,9 +251,14 @@
       const key = state.sortKey;
       const dir = state.sortAsc ? 1 : -1;
       filtered.sort((a, b) => {
-        if (key === "cost") return (parseCost(a.cost) - parseCost(b.cost)) * dir;
-        if (key === "reward") return (a.reward - b.reward) * dir;
-        return String(a[key] ?? "").localeCompare(String(b[key] ?? "")) * dir;
+        let cmp = 0;
+        if (key === "cost") cmp = parseCost(a.cost) - parseCost(b.cost);
+        else if (key === "reward") cmp = a.reward - b.reward;
+        else cmp = String(a[key] ?? "").localeCompare(String(b[key] ?? ""));
+        if (cmp !== 0) return cmp * dir;
+        const langCmp = String(a.language ?? "").localeCompare(String(b.language ?? ""));
+        if (langCmp !== 0) return langCmp;
+        return String(a.task ?? "").localeCompare(String(b.task ?? ""));
       });
       return filtered;
     }
@@ -271,10 +278,15 @@
       const trials = getFilteredTrials();
       renderStats(trials);
       const body = document.getElementById("resultsBody");
+      let prevModel = null;
       body.innerHTML = trials.map(t => {
-        const modelHtml = t.repo_url
-          ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
-          : `<strong>${escapeHtml(t.model)}</strong>`;
+        const isSubRow = state.sortKey === "model" && prevModel !== null && t.model.toLowerCase() === prevModel;
+        prevModel = t.model.toLowerCase();
+        const modelHtml = isSubRow
+          ? `<span class="sub-model">&#8627;</span>`
+          : (t.repo_url
+            ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
+            : `<strong>${escapeHtml(t.model)}</strong>`);
         const pill = t.reward >= 1
           ? `<span class="pill pill-pass">PASS (${t.reward.toFixed(1)})</span>`
           : `<span class="pill pill-fail">FAIL (${t.reward.toFixed(1)})</span>`;
@@ -284,7 +296,7 @@
           ? `<span class="sub-metric">${langs.length} langs &middot; ~$${(costNum / langs.length).toFixed(2)}/lang</span>`
           : "";
         return `
-          <tr>
+          <tr class="${isSubRow ? "sub-row" : ""}">
             <td>${modelHtml}</td>
             <td><code>${escapeHtml(t.task)}</code></td>
             <td>${escapeHtml(t.language)}</td>
