@@ -78,23 +78,23 @@
       "model": "Amazon Ergo 1.0 (opencode)",
       "language": "go / csharp / python",
       "tokens": "N/A",
-      "reward": 0.0,
+      "reward": 1.0,
       "cost": "",
-      "time_taken": "19m 39s",
+      "time_taken": "8m 17s",
       "repo_url": null,
-      "notes": "Passed 15/16 checks (all 3 CLIs built, decrypted both fixtures, round-tripped, Go & C# tests passed); failed only on missing pyproject.toml. Cost log unavailable due to Windows Docker cp NuGet cache path."
+      "notes": "Passed all 16 checks across Go 1.26, C# .NET 11, and Python 3. Cost log unavailable due to Windows Docker cp NuGet cache path (fixed for future runs)."
     },
     {
       "source": "Harbor (2026-12-03)",
       "task": "cli-hard",
       "model": "Amazon Ergo 1.0 (opencode)",
       "language": "go / csharp / python",
-      "tokens": "7.5k in (1.9k cached) / 64 out",
+      "tokens": "326.3k in (5.28M cached) / 51.9k out",
       "reward": 0.0,
-      "cost": "$0.01",
-      "time_taken": "14m 03s",
+      "cost": "$0.91",
+      "time_taken": "40m 00s",
       "repo_url": null,
-      "notes": "opencode exited with code 137 (OOM-killed in 4GB container)."
+      "notes": "AgentTimeoutError after 2400s before installing binaries on PATH. Per-language breakdown from container log: Go $0.60 (24m 42s), C# $0.22 (7m 02s), Python $0.08 (3m 59s)."
     },
     {
       "source": "Harbor (2026-12-03)",

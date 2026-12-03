@@ -5,6 +5,7 @@ WORKDIR /app
 
 COPY --from=go-sdk /usr/local/go /usr/local/go
 ENV PATH="/usr/local/go/bin:/root/go/bin:${PATH}"
+ENV NUGET_HTTP_CACHE_PATH=/tmp/nuget-http-cache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
