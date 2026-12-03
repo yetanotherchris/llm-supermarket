@@ -349,7 +349,7 @@
     },
     {
       "task": "markdown-bulletpoints-to-table",
-      "model": "GLM-52",
+      "model": "GLM-5.2",
       "language": "markdown",
       "tokens": "20,764",
       "reward": 1.0,

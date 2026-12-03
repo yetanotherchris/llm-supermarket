@@ -101,12 +101,12 @@
       "task": "markdown-links-gh-repos",
       "model": "Gemini 4 Carbon (antigravity-cli)",
       "language": "markdown",
-      "tokens": "189.1k in (136.6k cached) / 44.3k out",
-      "reward": 0.0,
-      "cost": "$1.12",
-      "time_taken": "10m 00s",
+      "tokens": "741.8k in (660.9k cached) / 47.9k out",
+      "reward": 1.0,
+      "cost": "$1.41",
+      "time_taken": "15m 12s",
       "repo_url": null,
-      "notes": "AgentTimeoutError after 600s."
+      "notes": "Passed on re-run with 900s timeout."
     },
     {
       "source": "Harbor (2026-12-02)",
@@ -543,7 +543,7 @@
     {
       "source": "June 2026 (Pre-Harbor)",
       "task": "markdown-bulletpoints-to-table",
-      "model": "GLM-52",
+      "model": "GLM-5.2",
       "language": "markdown",
       "tokens": "20,764",
       "reward": 1.0,

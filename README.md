@@ -127,7 +127,7 @@ These baseline results are from June 2026 using OpenCode and Claude Code, prior 
 | Model                | Time taken         | Tokens used    | Cost   | Pass/Fail | Notes               |
 |----------------------|--------------------|----------------|--------|-----------|---------------------|
 | Deepseek v4 Flash    | 39 seconds         | 32,217         | $0.18  | ✅        | |
-| GLM-52               | 2 mins             | 20,764         | $0.09  | ✅        | |
+| GLM-5.2              | 2 mins             | 20,764         | $0.09  | ✅        | |
 | Kimi                 | 18 mins            | 127,085 48%    | $1.13  | ✅        | |
 | Claude Sonnet 4.6    | 2 mins 50 seconds  | 27,838 3%      | $0.23  | ✅        | |
 | GPT 5.4 mini         | 15 mins 30 seconds | 132, 167 33%   | $0.31  | ❌        |Asked for ask permissions for the temp folder, then the root repository folder; Didn't know how to use "gh" command line. |
