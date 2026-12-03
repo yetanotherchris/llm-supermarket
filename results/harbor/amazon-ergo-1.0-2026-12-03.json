@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "date": "2026-12-03",
+    "agent": "opencode",
+    "model": "Amazon Ergo 1.0",
+    "model_id": "openrouter/amazon/ergo-1.0",
+    "harbor_version": "0.27.0"
+  },
+  "trials": [
+    {
+      "task": "cli-easy",
+      "model": "Amazon Ergo 1.0 (opencode)",
+      "language": "go / csharp / python",
+      "tokens": "N/A",
+      "reward": 0.0,
+      "cost": "",
+      "time_taken": "19m 39s",
+      "notes": "Passed 15/16 checks (all 3 CLIs built, decrypted both fixtures, round-tripped, Go & C# tests passed); failed only on missing pyproject.toml. Cost log unavailable due to Windows Docker cp NuGet cache path."
+    },
+    {
+      "task": "cli-hard",
+      "model": "Amazon Ergo 1.0 (opencode)",
+      "language": "go / csharp / python",
+      "tokens": "7.5k in (1.9k cached) / 64 out",
+      "reward": 0.0,
+      "cost": "$0.01",
+      "time_taken": "14m 03s",
+      "notes": "opencode exited with code 137 (OOM-killed in 4GB container)."
+    },
+    {
+      "task": "markdown-bulletpoints-to-table",
+      "model": "Amazon Ergo 1.0 (opencode)",
+      "language": "markdown",
+      "tokens": "54.9k in (40.8k cached) / 4.6k out",
+      "reward": 1.0,
+      "cost": "$0.08",
+      "time_taken": "3m 39s",
+      "notes": ""
+    },
+    {
+      "task": "markdown-links-gh-repos",
+      "model": "Amazon Ergo 1.0 (opencode)",
+      "language": "markdown",
+      "tokens": "120.4k in (103.9k cached) / 2.4k out",
+      "reward": 1.0,
+      "cost": "$0.04",
+      "time_taken": "2m 23s",
+      "notes": ""
+    },
+    {
+      "task": "markdown-table-formatting-inline-links",
+      "model": "Amazon Ergo 1.0 (opencode)",
+      "language": "markdown",
+      "tokens": "181.2k in (162.7k cached) / 2.9k out",
+      "reward": 1.0,
+      "cost": "$0.06",
+      "time_taken": "6m 23s",
+      "notes": "Followed the literal equal-width formatting rule across all 6 columns."
+    }
+  ]
+}
