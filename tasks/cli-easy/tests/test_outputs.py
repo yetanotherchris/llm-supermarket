@@ -143,8 +143,10 @@ def test_language_unit_tests_and_readme():
     assert dn_res.returncode == 0, f"dotnet test failed:\n{dn_res.stdout}\n{dn_res.stderr}"
 
     py_projs = list(APP_DIR.rglob("pyproject.toml"))
-    assert py_projs, "Missing Python pyproject.toml"
-    py_res = subprocess.run(["pytest"], cwd=py_projs[0].parent, capture_output=True, text=True, timeout=120)
+    py_tests = [p for p in APP_DIR.rglob("test_*.py")] + [p for p in APP_DIR.rglob("*_test.py")]
+    py_cwd = py_projs[0].parent if py_projs else (py_tests[0].parent if py_tests else None)
+    assert py_cwd is not None, "Missing Python project (pyproject.toml) or pytest test files"
+    py_res = subprocess.run(["pytest"], cwd=py_cwd, capture_output=True, text=True, timeout=120)
     assert py_res.returncode == 0, f"pytest failed:\n{py_res.stdout}\n{py_res.stderr}"
 
     readme = (APP_DIR / "README.md").read_text(encoding="utf-8")

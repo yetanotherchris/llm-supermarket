@@ -18,5 +18,5 @@ timeout_sec = 2400.0
 [environment]
 build_timeout_sec = 600.0
 cpus = 2
-memory_mb = 4096
+memory_mb = 6144
 network_mode = "public"
