@@ -6,6 +6,7 @@
   <title>llm-supermarket — Harbor Benchmark Results</title>
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #0d1117;
       --surface: #161b22;
       --border: #30363d;
@@ -16,7 +17,36 @@
       --pass-fg: #3fb950;
       --fail-bg: rgba(248, 81, 73, 0.16);
       --fail-fg: #f85149;
+      --mixed-bg: rgba(210, 153, 34, 0.18);
+      --mixed-fg: #e3b341;
       --badge-bg: #21262d;
+      --row-hover: rgba(255, 255, 255, 0.02);
+      --group-bg: rgba(255, 255, 255, 0.025);
+      --group-hover: rgba(88, 166, 255, 0.07);
+      --sub-bg: rgba(0, 0, 0, 0.14);
+      --sub-border: rgba(48, 54, 61, 0.55);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #656d76;
+        --accent: #0969da;
+        --pass-bg: rgba(26, 127, 55, 0.12);
+        --pass-fg: #1a7f37;
+        --fail-bg: rgba(207, 34, 46, 0.12);
+        --fail-fg: #cf222e;
+        --mixed-bg: rgba(154, 103, 0, 0.12);
+        --mixed-fg: #9a6700;
+        --badge-bg: #f6f8fa;
+        --row-hover: rgba(31, 35, 40, 0.03);
+        --group-bg: rgba(31, 35, 40, 0.025);
+        --group-hover: rgba(9, 105, 218, 0.06);
+        --sub-bg: #f6f8fa;
+        --sub-border: #d8dee4;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -98,7 +128,7 @@
     }
     th:hover { color: var(--text); }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    tr:hover td { background: var(--row-hover); }
     .notes { color: var(--muted); font-size: 0.84rem; max-width: 420px; }
 
     .pill {
@@ -114,13 +144,12 @@
     .pill-tag { background: var(--badge-bg); color: var(--muted); border: 1px solid var(--border); margin-right: 0.25rem; }
     .sub-metric { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; white-space: nowrap; }
     th:first-child, td:first-child { white-space: nowrap; min-width: 260px; }
-    tr.group-row { cursor: pointer; background: rgba(255, 255, 255, 0.025); }
-    tr.group-row:hover td { background: rgba(88, 166, 255, 0.07); }
+    tr.group-row { cursor: pointer; background: var(--group-bg); }
+    tr.group-row:hover td { background: var(--group-hover); }
     .toggle-icon { display: inline-block; width: 1.1rem; color: var(--muted); font-size: 0.75rem; }
     .run-count { color: var(--muted); font-weight: 400; font-size: 0.82rem; margin-left: 0.35rem; }
-    tr.sub-row td { border-top: 1px dashed rgba(48, 54, 61, 0.55); background: rgba(0, 0, 0, 0.14); }
-    .sub-model { color: var(--muted); padding-left: 1.25rem; font-size: 0.85rem; }
-    .pill-mixed { background: rgba(210, 153, 34, 0.18); color: #e3b341; }
+    tr.sub-row td { border-top: 1px dashed var(--sub-border); background: var(--sub-bg); }
+    .pill-mixed { background: var(--mixed-bg); color: var(--mixed-fg); }
     .control-btn {
       background: var(--surface);
       color: var(--text);
@@ -292,7 +321,7 @@
 
     function renderTrialRow(t, isSubRow) {
       const modelHtml = isSubRow
-        ? `<span class="sub-model">&#8627;</span>`
+        ? ""
         : (t.repo_url
           ? `<a href="${escapeHtml(t.repo_url)}" target="_blank" rel="noopener"><strong>${escapeHtml(t.model)}</strong></a>`
           : `<strong>${escapeHtml(t.model)}</strong>`);
